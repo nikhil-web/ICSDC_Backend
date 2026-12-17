@@ -1,0 +1,71 @@
+{
+  "kind": "singleType",
+  "collectionName": "cookie_consents",
+  "info": {
+    "singularName": "cookie-consent",
+    "pluralName": "cookie-consents",
+    "displayName": "Cookie Consent",
+    "description": "Cookie consent banner and Cookie settings panel shown on every page."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "message": {
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      }
+    },
+    "acceptText": {
+      "type": "string"
+    },
+    "rejectText": {
+      "type": "string"
+    },
+    "settingsText": {
+      "type": "string"
+    },
+    "settingsTitle": {
+      "type": "string"
+    },
+    "settingsIntro": {
+      "type": "text"
+    },
+    "saveText": {
+      "type": "string"
+    },
+    "alwaysActiveText": {
+      "type": "string"
+    },
+    "necessaryTitle": {
+      "type": "string"
+    },
+    "necessaryDesc": {
+      "type": "text"
+    },
+    "functionalTitle": {
+      "type": "string"
+    },
+    "functionalDesc": {
+      "type": "text"
+    },
+    "analyticsTitle": {
+      "type": "string"
+    },
+    "analyticsDesc": {
+      "type": "text"
+    },
+    "advertisingTitle": {
+      "type": "string"
+    },
+    "advertisingDesc": {
+      "type": "text"
+    }
+  }
+}

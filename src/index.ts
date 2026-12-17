@@ -192,6 +192,39 @@ async function labelRelatedCardFields(strapi: any) {
     if (changed) await store.set({ key: solKey, value: sol });
   }
 
+  // Cookie consent banner + settings panel (every page).
+  const ccKey = 'configuration_content_types::api::cookie-consent.cookie-consent';
+  const cc = await store.get({ key: ccKey });
+  if (cc && cc.metadatas) {
+    let changed = false;
+    const labels: Record<string, [string, string]> = {
+      title: ['Banner — heading', ''],
+      message: ['Banner — text', 'Link "Cookie policy" to /legal/cookie-policy.'],
+      acceptText: ['Button — accept all', ''],
+      rejectText: ['Button — reject all', ''],
+      settingsText: ['Button — cookie settings', 'Also used for the "Cookie Settings" link in the footer.'],
+      settingsTitle: ['Settings panel — heading', ''],
+      settingsIntro: ['Settings panel — intro', ''],
+      saveText: ['Settings panel — save button', ''],
+      alwaysActiveText: ['Settings panel — "always on" label', 'Shown next to Strictly Necessary instead of a switch.'],
+      necessaryTitle: ['Strictly necessary — name', 'Always on; cannot be switched off.'],
+      necessaryDesc: ['Strictly necessary — description', ''],
+      functionalTitle: ['Functional — name', ''],
+      functionalDesc: ['Functional — description', ''],
+      analyticsTitle: ['Analytics — name', 'Controls Google Analytics.'],
+      analyticsDesc: ['Analytics — description', ''],
+      advertisingTitle: ['Advertising — name', 'Controls Google Ads.'],
+      advertisingDesc: ['Advertising — description', ''],
+    };
+    for (const [field, [label, description]] of Object.entries(labels)) {
+      const m = cc.metadatas[field];
+      if (!m) continue;
+      if (m.edit.label === field) { m.edit.label = label; changed = true; }
+      if (description && !m.edit.description) { m.edit.description = description; changed = true; }
+    }
+    if (changed) await store.set({ key: ccKey, value: cc });
+  }
+
   // Homepage sale banner (sections.promo-hero).
   const promoKey = 'configuration_components::sections.promo-hero';
   const promo = await store.get({ key: promoKey });
