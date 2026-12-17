@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_blog_authors",
+  "info": {
+    "displayName": "Author",
+    "icon": "user",
+    "description": "A saved blog author, picked from a list in the page builder."
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "role": {
+      "type": "string"
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "singleType",
+  "collectionName": "blog_settings",
+  "info": {
+    "singularName": "blog-setting",
+    "pluralName": "blog-settings",
+    "displayName": "Blog Settings",
+    "description": "Saved authors and the shared promo box for blog posts and Knowledge Base articles."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "authors": {
+      "type": "component",
+      "component": "blog.author",
+      "repeatable": true
+    },
+    "promoTitle": {
+      "type": "string"
+    },
+    "promoText": {
+      "type": "text"
+    },
+    "promoCta": {
+      "type": "component",
+      "component": "ds.cta-link",
+      "repeatable": false
+    }
+  }
+}

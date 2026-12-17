@@ -292,3 +292,10 @@ node import-pages.js "<Page Name>"
 - New single type **`cookie-consent`** (`src/api/cookie-consent/`, draftAndPublish on): the cookie banner + "Cookie settings" panel text shown on every page — `title`, `message` (CKEditor; links "Cookie policy" to `/legal/cookie-policy`), `acceptText`, `rejectText`, `settingsText`, `settingsTitle`, `settingsIntro`, `saveText`, `alwaysActiveText`, and `necessary/functional/analytics/advertising` × `Title`/`Desc`. The four categories are fixed in code (they map to Google consent mode), only their wording is editable.
 - Seeded with the client's banner wording + category names/descriptions from the Cookie Policy DOCX (draft + published verified). Editor labels in `labelRelatedCardFields()` (src/index.ts).
 - ⚠️ Deploy this schema to production BEFORE production Strapi restarts. Until then the site shows its built-in copy (identical to the seed).
+
+## Blog Settings single type (2026-12-17)
+- New single type **`blog-setting`** ("Blog Settings", `src/api/blog-setting/`) + component **`blog.author`** (`name` required, `role`, `photo` media). Fields: `authors` (repeatable), `promoTitle`, `promoText`, `promoCta` (`ds.cta-link`).
+- Used by the page builder: the Blog Header's "Saved author" dropdown lists `authors`; Article Body sections with "Use the shared promo box" on show `promo*` (blogs and Knowledge Base). Changing an author here does NOT update posts already saved (the byline is copied into the post when picked).
+- Seeded: Mohd Moiz / Digital Marketing (photo = media #292, `moiz_photo_a64c763c91.jpg`, uploaded on prod) and the shared promo "Your Website Deserves Better Hosting." / "Faster performance, reliable infrastructure, and flexible plans built for your business." / Explore Cloud Hosting → /cloud-hosting. Upload new author photos on the PROD admin.
+- Editor labels in `labelRelatedCardFields()` (src/index.ts).
+- ⚠️ Deploy this schema to production BEFORE production Strapi restarts.

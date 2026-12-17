@@ -192,6 +192,37 @@ async function labelRelatedCardFields(strapi: any) {
     if (changed) await store.set({ key: solKey, value: sol });
   }
 
+  // Blog Settings: saved authors + the shared promo box (blogs and Knowledge Base).
+  const bsKey = 'configuration_content_types::api::blog-setting.blog-setting';
+  const bs = await store.get({ key: bsKey });
+  if (bs && bs.metadatas) {
+    let changed = false;
+    const labels: Record<string, [string, string]> = {
+      authors: ['Saved authors', 'Picked from a list in the page builder\'s Blog Header. Changing one here does not change posts already published.'],
+      promoTitle: ['Shared promo box — title', 'The box on the right of blog posts and Knowledge Base articles that have "Use the shared promo box" switched on.'],
+      promoText: ['Shared promo box — text', ''],
+      promoCta: ['Shared promo box — button', 'Link can be a page (/pricing), a full URL, or contact-popup.'],
+    };
+    for (const [field, [label, description]] of Object.entries(labels)) {
+      const m = bs.metadatas[field];
+      if (!m) continue;
+      if (m.edit.label === field) { m.edit.label = label; changed = true; }
+      if (description && !m.edit.description) { m.edit.description = description; changed = true; }
+    }
+    if (changed) await store.set({ key: bsKey, value: bs });
+  }
+  const auKey = 'configuration_components::blog.author';
+  const au = await store.get({ key: auKey });
+  if (au && au.metadatas) {
+    let changed = false;
+    const labels: Record<string, string> = { name: 'Name', role: 'Role / title', photo: 'Photo' };
+    for (const [field, label] of Object.entries(labels)) {
+      const m = au.metadatas[field];
+      if (m && m.edit.label === field) { m.edit.label = label; changed = true; }
+    }
+    if (changed) await store.set({ key: auKey, value: au });
+  }
+
   // Cookie consent banner + settings panel (every page).
   const ccKey = 'configuration_content_types::api::cookie-consent.cookie-consent';
   const cc = await store.get({ key: ccKey });
