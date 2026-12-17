@@ -807,6 +807,8 @@ export interface ApiBareMetalServerPageBareMetalServerPage
     draftAndPublish: true;
   };
   attributes: {
+    compareCtaPrimary: Schema.Attribute.Component<'ds.cta-link', false>;
+    compareCtaSecondary: Schema.Attribute.Component<'ds.cta-link', false>;
     compareLabel: Schema.Attribute.String;
     compareTitle: Schema.Attribute.String;
     configsLabel: Schema.Attribute.String;
@@ -907,6 +909,38 @@ export interface ApiBlogIndexPageBlogIndexPage extends Struct.SingleTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     searchPlaceholder: Schema.Attribute.String;
     seo: Schema.Attribute.Component<'ds.seo-meta', false>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiBlogSettingBlogSetting extends Struct.SingleTypeSchema {
+  collectionName: 'blog_settings';
+  info: {
+    description: 'Saved authors and the shared promo box for blog posts and Knowledge Base articles.';
+    displayName: 'Blog Settings';
+    pluralName: 'blog-settings';
+    singularName: 'blog-setting';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    authors: Schema.Attribute.Component<'blog.author', true>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::blog-setting.blog-setting'
+    > &
+      Schema.Attribute.Private;
+    promoCta: Schema.Attribute.Component<'ds.cta-link', false>;
+    promoText: Schema.Attribute.Text;
+    promoTitle: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1339,6 +1373,57 @@ export interface ApiContactUsPageContactUsPage extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiCookieConsentCookieConsent extends Struct.SingleTypeSchema {
+  collectionName: 'cookie_consents';
+  info: {
+    description: 'Cookie consent banner and Cookie settings panel shown on every page.';
+    displayName: 'Cookie Consent';
+    pluralName: 'cookie-consents';
+    singularName: 'cookie-consent';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    acceptText: Schema.Attribute.String;
+    advertisingDesc: Schema.Attribute.Text;
+    advertisingTitle: Schema.Attribute.String;
+    alwaysActiveText: Schema.Attribute.String;
+    analyticsDesc: Schema.Attribute.Text;
+    analyticsTitle: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    functionalDesc: Schema.Attribute.Text;
+    functionalTitle: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::cookie-consent.cookie-consent'
+    > &
+      Schema.Attribute.Private;
+    message: Schema.Attribute.RichText &
+      Schema.Attribute.CustomField<
+        'plugin::ckeditor5.CKEditor',
+        {
+          preset: 'defaultHtml';
+        }
+      >;
+    necessaryDesc: Schema.Attribute.Text;
+    necessaryTitle: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    rejectText: Schema.Attribute.String;
+    saveText: Schema.Attribute.String;
+    settingsIntro: Schema.Attribute.Text;
+    settingsText: Schema.Attribute.String;
+    settingsTitle: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCpanelHostingPageCpanelHostingPage
   extends Struct.SingleTypeSchema {
   collectionName: 'cpanel_hosting_pages';
@@ -1361,6 +1446,7 @@ export interface ApiCpanelHostingPageCpanelHostingPage
         }
       >;
     aboutImage: Schema.Attribute.Component<'common.image', false>;
+    aboutLabel: Schema.Attribute.String;
     aboutTitle: Schema.Attribute.String;
     builtinFeatures: Schema.Attribute.Component<'ds.icon-card', true>;
     builtinLabel: Schema.Attribute.String;
@@ -1860,6 +1946,7 @@ export interface ApiFirewallSecurityPageFirewallSecurityPage
   attributes: {
     adaptsCards: Schema.Attribute.Component<'ds.icon-card', true>;
     adaptsLabel: Schema.Attribute.String;
+    adaptsSubtitle: Schema.Attribute.Text;
     adaptsTitle: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1913,6 +2000,7 @@ export interface ApiFirewallSecurityPageFirewallSecurityPage
     servicesTitle: Schema.Attribute.String;
     strengthCards: Schema.Attribute.Component<'ds.icon-card', true>;
     strengthLabel: Schema.Attribute.String;
+    strengthSubtitle: Schema.Attribute.Text;
     strengthTitle: Schema.Attribute.String;
     testimonials: Schema.Attribute.Component<'ds.testimonial-card', true>;
     testimonialTitle: Schema.Attribute.String;
@@ -1981,6 +2069,7 @@ export interface ApiForexVpsPageForexVpsPage extends Struct.SingleTypeSchema {
     faqTitle: Schema.Attribute.String;
     features: Schema.Attribute.Component<'ds.icon-card', true>;
     featuresLabel: Schema.Attribute.String;
+    featuresSubtitle: Schema.Attribute.Text;
     featuresTitle: Schema.Attribute.String;
     heroCtaPrimary: Schema.Attribute.Component<'ds.cta-link', false>;
     heroCtaSecondary: Schema.Attribute.Component<'ds.cta-link', false>;
@@ -1991,6 +2080,7 @@ export interface ApiForexVpsPageForexVpsPage extends Struct.SingleTypeSchema {
           preset: 'defaultHtml';
         }
       >;
+    heroEyebrow: Schema.Attribute.String;
     heroImage: Schema.Attribute.Component<'common.image', false>;
     heroSubtitle: Schema.Attribute.String;
     heroTitle: Schema.Attribute.String;
@@ -2004,7 +2094,9 @@ export interface ApiForexVpsPageForexVpsPage extends Struct.SingleTypeSchema {
     pillarsSubtitle: Schema.Attribute.Text;
     pillarsTitle: Schema.Attribute.String;
     plans: Schema.Attribute.Component<'ds.vps-plan', true>;
+    plansBadge: Schema.Attribute.String;
     plansLabel: Schema.Attribute.String;
+    plansPeriod: Schema.Attribute.String;
     plansSubtitle: Schema.Attribute.Text;
     plansTitle: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
@@ -2014,15 +2106,18 @@ export interface ApiForexVpsPageForexVpsPage extends Struct.SingleTypeSchema {
     testimonials: Schema.Attribute.Component<'ds.testimonial-card', true>;
     testimonialTitle: Schema.Attribute.String;
     tradingApps: Schema.Attribute.Component<'ds.icon-card', true>;
+    tradingAppsSubtitle: Schema.Attribute.Text;
     tradingAppsTitle: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     useCasesCards: Schema.Attribute.Component<'ds.icon-card', true>;
     useCasesLabel: Schema.Attribute.String;
+    useCasesSubtitle: Schema.Attribute.Text;
     useCasesTitle: Schema.Attribute.String;
     whoCards: Schema.Attribute.Component<'ds.icon-card', true>;
     whoLabel: Schema.Attribute.String;
+    whoSubtitle: Schema.Attribute.Text;
     whoTitle: Schema.Attribute.String;
     whyChooseCards: Schema.Attribute.Component<'ds.icon-card', true>;
     whyChooseLabel: Schema.Attribute.String;
@@ -2505,6 +2600,7 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
     partnerTitle: Schema.Attribute.String;
     price: Schema.Attribute.String;
     priceNote: Schema.Attribute.String;
+    promoHero: Schema.Attribute.Component<'sections.promo-hero', false>;
     publishedAt: Schema.Attribute.DateTime;
     securityCards: Schema.Attribute.Component<'sections.security-card', true>;
     securityCtaPrimary: Schema.Attribute.Component<'ds.cta-link', false>;
@@ -2766,6 +2862,7 @@ export interface ApiLinuxVpsHostingPageLinuxVpsHostingPage
         }
       >;
     aboutImage: Schema.Attribute.Component<'common.image', false>;
+    aboutLabel: Schema.Attribute.String;
     aboutTitle: Schema.Attribute.String;
     controlPanelLabel: Schema.Attribute.String;
     controlPanels: Schema.Attribute.Component<'ds.control-panel', true>;
@@ -3084,6 +3181,7 @@ export interface ApiManagedVpsHostingPageManagedVpsHostingPage
         }
       >;
     aboutImage: Schema.Attribute.Component<'common.image', false>;
+    aboutLabel: Schema.Attribute.String;
     aboutTitle: Schema.Attribute.String;
     advantages: Schema.Attribute.Component<'ds.icon-card', true>;
     advantagesLabel: Schema.Attribute.String;
@@ -3605,6 +3703,7 @@ export interface ApiResellerHostingPageResellerHostingPage
         }
       >;
     aboutImage: Schema.Attribute.Component<'common.image', false>;
+    aboutLabel: Schema.Attribute.String;
     aboutTitle: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -4233,6 +4332,7 @@ export interface ApiVpsCpanelPageVpsCpanelPage extends Struct.SingleTypeSchema {
         }
       >;
     aboutImage: Schema.Attribute.Component<'common.image', false>;
+    aboutLabel: Schema.Attribute.String;
     aboutTitle: Schema.Attribute.String;
     advantages: Schema.Attribute.Component<'ds.icon-card', true>;
     advantagesLabel: Schema.Attribute.String;
@@ -4246,7 +4346,7 @@ export interface ApiVpsCpanelPageVpsCpanelPage extends Struct.SingleTypeSchema {
           preset: 'defaultHtml';
         }
       >;
-    cpanelFeaturesList: Schema.Attribute.JSON;
+    cpanelFeaturesList: Schema.Attribute.Component<'ds.feature-group', true>;
     cpanelFeaturesTitle: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -4506,8 +4606,13 @@ export interface ApiWebHostingPageWebHostingPage
         }
       >;
     backupPromoTitle: Schema.Attribute.String;
-    compareRows: Schema.Attribute.Component<'ds.icon-card', true>;
-    compareRows2: Schema.Attribute.Component<'ds.icon-card', true>;
+    compare2HeadFeature: Schema.Attribute.String;
+    compare2HeadIcsdc: Schema.Attribute.String;
+    compareHeadFeature: Schema.Attribute.String;
+    compareHeadIcsdc: Schema.Attribute.String;
+    compareHeadOthers: Schema.Attribute.String;
+    compareRows: Schema.Attribute.Component<'ds.text-compare-row', true>;
+    compareRows2: Schema.Attribute.Component<'ds.check-row', true>;
     compareTitle: Schema.Attribute.String;
     compareTitle2: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
@@ -4559,6 +4664,7 @@ export interface ApiWebHostingPageWebHostingPage
     pillars: Schema.Attribute.Component<'ds.icon-card', true>;
     pillarsSubtitle: Schema.Attribute.Text;
     pillarsTitle: Schema.Attribute.String;
+    plans: Schema.Attribute.Component<'ds.pricing-plan', true>;
     plansSubtitle: Schema.Attribute.Text;
     plansTitle: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
@@ -4853,6 +4959,7 @@ export interface ApiWindowsVpsHostingPageWindowsVpsHostingPage
         }
       >;
     aboutImage: Schema.Attribute.Component<'common.image', false>;
+    aboutLabel: Schema.Attribute.String;
     aboutPoints: Schema.Attribute.JSON;
     aboutTitle: Schema.Attribute.String;
     aboutWhyTitle: Schema.Attribute.String;
@@ -4944,6 +5051,7 @@ export interface ApiWordpressHostingPageWordpressHostingPage
         }
       >;
     aboutImage: Schema.Attribute.Component<'common.image', false>;
+    aboutLabel: Schema.Attribute.String;
     aboutTitle: Schema.Attribute.String;
     controlCards: Schema.Attribute.Component<'ds.icon-card', true>;
     controlDesc: Schema.Attribute.RichText &
@@ -5674,6 +5782,7 @@ declare module '@strapi/strapi' {
       'api::azure-cloud-hosting-page.azure-cloud-hosting-page': ApiAzureCloudHostingPageAzureCloudHostingPage;
       'api::bare-metal-server-page.bare-metal-server-page': ApiBareMetalServerPageBareMetalServerPage;
       'api::blog-index-page.blog-index-page': ApiBlogIndexPageBlogIndexPage;
+      'api::blog-setting.blog-setting': ApiBlogSettingBlogSetting;
       'api::builder-page.builder-page': ApiBuilderPageBuilderPage;
       'api::builder-template.builder-template': ApiBuilderTemplateBuilderTemplate;
       'api::chat-session.chat-session': ApiChatSessionChatSession;
@@ -5681,6 +5790,7 @@ declare module '@strapi/strapi' {
       'api::cloud-storage-page.cloud-storage-page': ApiCloudStoragePageCloudStoragePage;
       'api::contact-submission.contact-submission': ApiContactSubmissionContactSubmission;
       'api::contact-us-page.contact-us-page': ApiContactUsPageContactUsPage;
+      'api::cookie-consent.cookie-consent': ApiCookieConsentCookieConsent;
       'api::cpanel-hosting-page.cpanel-hosting-page': ApiCpanelHostingPageCpanelHostingPage;
       'api::dedicated-server-page.dedicated-server-page': ApiDedicatedServerPageDedicatedServerPage;
       'api::domain-registration-page.domain-registration-page': ApiDomainRegistrationPageDomainRegistrationPage;

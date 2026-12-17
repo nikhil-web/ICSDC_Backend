@@ -1,5 +1,19 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface BlogAuthor extends Struct.ComponentSchema {
+  collectionName: 'components_blog_authors';
+  info: {
+    description: 'A saved blog author, picked from a list in the page builder.';
+    displayName: 'Author';
+    icon: 'user';
+  };
+  attributes: {
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    photo: Schema.Attribute.Media<'images'>;
+    role: Schema.Attribute.String;
+  };
+}
+
 export interface ButtonsButton extends Struct.ComponentSchema {
   collectionName: 'components_buttons_buttons';
   info: {
@@ -51,6 +65,19 @@ export interface CommonImage extends Struct.ComponentSchema {
   };
   attributes: {
     image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+  };
+}
+
+export interface DsCheckRow extends Struct.ComponentSchema {
+  collectionName: 'components_ds_check_rows';
+  info: {
+    description: 'One table row: a feature and whether it is included (tick or cross).';
+    displayName: 'Check Row';
+    icon: 'check';
+  };
+  attributes: {
+    feature: Schema.Attribute.String & Schema.Attribute.Required;
+    included: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
 }
 
@@ -191,6 +218,19 @@ export interface DsFaqEntry extends Struct.ComponentSchema {
       >;
     order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
     question: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface DsFeatureGroup extends Struct.ComponentSchema {
+  collectionName: 'components_ds_feature_groups';
+  info: {
+    description: 'A titled group of feature points (one text box per point)';
+    displayName: 'DS Feature Group';
+  };
+  attributes: {
+    category: Schema.Attribute.String & Schema.Attribute.Required;
+    items: Schema.Attribute.Component<'ds.plan-feature', true>;
+    subtitle: Schema.Attribute.String;
   };
 }
 
@@ -593,6 +633,20 @@ export interface DsTestimonialCard extends Struct.ComponentSchema {
       >;
     rating: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<5>;
     title: Schema.Attribute.String;
+  };
+}
+
+export interface DsTextCompareRow extends Struct.ComponentSchema {
+  collectionName: 'components_ds_text_compare_rows';
+  info: {
+    description: "One comparison table row: a feature, the ICSDC value and the other providers' value.";
+    displayName: 'Text Compare Row';
+    icon: 'layout';
+  };
+  attributes: {
+    feature: Schema.Attribute.String & Schema.Attribute.Required;
+    icsdc: Schema.Attribute.Text;
+    others: Schema.Attribute.Text;
   };
 }
 
@@ -1006,6 +1060,36 @@ export interface SectionsIndustrySolution extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsPromoHero extends Struct.ComponentSchema {
+  collectionName: 'components_sections_promo_heroes';
+  info: {
+    description: 'Sale banner shown in place of the homepage hero while switched on (e.g. Black Friday).';
+    displayName: 'Promo Hero';
+    icon: 'star';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'ds.cta-link', false>;
+    description: Schema.Attribute.RichText &
+      Schema.Attribute.CustomField<
+        'plugin::ckeditor5.CKEditor',
+        {
+          preset: 'defaultHtml';
+        }
+      >;
+    enabled: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    finePrint: Schema.Attribute.String;
+    headlineBottom: Schema.Attribute.String;
+    headlineScript: Schema.Attribute.String;
+    headlineTop: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    offerHighlight: Schema.Attribute.String;
+    offerNote: Schema.Attribute.String;
+    offerText: Schema.Attribute.String;
+    tagline: Schema.Attribute.String;
+    taglineHighlight: Schema.Attribute.String;
+  };
+}
+
 export interface SectionsSecurityCard extends Struct.ComponentSchema {
   collectionName: 'components_sections_security_cards';
   info: {
@@ -1243,6 +1327,7 @@ export interface SharedSolutionCard extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
+    ctaLink: Schema.Attribute.String;
     ctaStyle: Schema.Attribute.String;
     ctaText: Schema.Attribute.String;
     description: Schema.Attribute.RichText &
@@ -1354,10 +1439,12 @@ export interface ZmMigrationStep extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'blog.author': BlogAuthor;
       'buttons.button': ButtonsButton;
       'buttons.cta-button': ButtonsCtaButton;
       'buttons.whatsapp-widget': ButtonsWhatsappWidget;
       'common.image': CommonImage;
+      'ds.check-row': DsCheckRow;
       'ds.checklist-item': DsChecklistItem;
       'ds.cloud-plan': DsCloudPlan;
       'ds.compare-row': DsCompareRow;
@@ -1366,6 +1453,7 @@ declare module '@strapi/strapi' {
       'ds.cta-band': DsCtaBand;
       'ds.cta-link': DsCtaLink;
       'ds.faq-entry': DsFaqEntry;
+      'ds.feature-group': DsFeatureGroup;
       'ds.footer-address': DsFooterAddress;
       'ds.footer-link': DsFooterLink;
       'ds.footer-link-group': DsFooterLinkGroup;
@@ -1390,6 +1478,7 @@ declare module '@strapi/strapi' {
       'ds.social-link': DsSocialLink;
       'ds.ssl-type': DsSslType;
       'ds.testimonial-card': DsTestimonialCard;
+      'ds.text-compare-row': DsTextCompareRow;
       'ds.vps-plan': DsVpsPlan;
       'ds.when-card': DsWhenCard;
       'hero.hero-heading': HeroHeroHeading;
@@ -1414,6 +1503,7 @@ declare module '@strapi/strapi' {
       'sections.hero': SectionsHero;
       'sections.industry-feature': SectionsIndustryFeature;
       'sections.industry-solution': SectionsIndustrySolution;
+      'sections.promo-hero': SectionsPromoHero;
       'sections.security-card': SectionsSecurityCard;
       'sections.stat-chip': SectionsStatChip;
       'sections.tag-card': SectionsTagCard;
