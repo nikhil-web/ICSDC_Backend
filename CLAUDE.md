@@ -309,5 +309,5 @@ node import-pages.js "<Page Name>"
 - ⚠️ Deploy this schema to production BEFORE production Strapi restarts — and prod Strapi must be on this schema before the field is returned by its API at all.
 
 ## Shared Hosting pricing plans (2026-12-23)
-- `shared-hosting-page` gained `plansTitle`, `plansSubtitle`, `plans` (repeatable `ds.pricing-plan`) after `pillars`. Seeded with the same PLACEHOLDER tiers as web-hosting (149/299/549, client gave no prices). No plans → the section is hidden on the page.
+- `shared-hosting-page` gained `plansTitle`, `plansSubtitle`, `plans` (repeatable `ds.pricing-plan`) after `pillars`. `plans` is empty on purpose (client gave no prices yet); title + subtitle are filled in. No plans → the section is hidden on the page.
 - ⚠️ Deploy this schema to production BEFORE production Strapi restarts.
