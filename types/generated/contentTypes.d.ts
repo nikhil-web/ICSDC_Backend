@@ -3839,6 +3839,9 @@ export interface ApiSharedHostingPageSharedHostingPage
     pillars: Schema.Attribute.Component<'ds.icon-card', true>;
     pillarsSubtitle: Schema.Attribute.Text;
     pillarsTitle: Schema.Attribute.String;
+    plans: Schema.Attribute.Component<'ds.pricing-plan', true>;
+    plansSubtitle: Schema.Attribute.Text;
+    plansTitle: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'ds.seo-meta', false>;
     techCards: Schema.Attribute.Component<'ds.icon-card', true>;

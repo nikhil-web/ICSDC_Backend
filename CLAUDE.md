@@ -307,3 +307,7 @@ node import-pages.js "<Page Name>"
 - `sections.promo-hero` gained **`theme`** (enumeration `black-friday` | `christmas`, default `black-friday`; null = black-friday) right after `enabled`. Editor label "Design" set in `labelRelatedCardFields()` (src/index.ts); the image help text now says "built-in artwork for the chosen design".
 - The website picks the styling and the built-in artwork from it (`christmas-hero.webp` / `black-friday-hero.webp` in the frontend repo).
 - ⚠️ Deploy this schema to production BEFORE production Strapi restarts — and prod Strapi must be on this schema before the field is returned by its API at all.
+
+## Shared Hosting pricing plans (2026-12-23)
+- `shared-hosting-page` gained `plansTitle`, `plansSubtitle`, `plans` (repeatable `ds.pricing-plan`) after `pillars`. Seeded with the same PLACEHOLDER tiers as web-hosting (149/299/549, client gave no prices). No plans → the section is hidden on the page.
+- ⚠️ Deploy this schema to production BEFORE production Strapi restarts.

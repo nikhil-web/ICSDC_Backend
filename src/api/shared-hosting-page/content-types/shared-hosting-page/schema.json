@@ -47,6 +47,17 @@
       "component": "ds.icon-card",
       "repeatable": true
     },
+    "plansTitle": {
+      "type": "string"
+    },
+    "plansSubtitle": {
+      "type": "text"
+    },
+    "plans": {
+      "type": "component",
+      "component": "ds.pricing-plan",
+      "repeatable": true
+    },
     "aboutImage": {
       "type": "media",
       "multiple": false,
