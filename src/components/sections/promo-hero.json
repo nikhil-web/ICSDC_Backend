@@ -3,13 +3,21 @@
   "info": {
     "displayName": "Promo Hero",
     "icon": "star",
-    "description": "Sale banner shown in place of the homepage hero while switched on (e.g. Black Friday)."
+    "description": "Sale banner shown in place of the homepage hero while switched on. Theme picks the design (Black Friday or Christmas)."
   },
   "options": {},
   "attributes": {
     "enabled": {
       "type": "boolean",
       "default": false
+    },
+    "theme": {
+      "type": "enumeration",
+      "enum": [
+        "black-friday",
+        "christmas"
+      ],
+      "default": "black-friday"
     },
     "headlineTop": {
       "type": "string"
@@ -53,7 +61,9 @@
     "image": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }

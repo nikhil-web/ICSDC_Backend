@@ -263,6 +263,7 @@ async function labelRelatedCardFields(strapi: any) {
     let changed = false;
     const labels: Record<string, [string, string]> = {
       enabled: ['Show sale banner', 'On = this banner replaces the normal homepage hero. Off = the normal hero comes back.'],
+      theme: ['Design', 'Black Friday = black & red. Christmas = blue & red with the Santa artwork.'],
       headlineTop: ['Headline — first line', 'e.g. BLACK'],
       headlineScript: ['Headline — script word', 'Red handwritten word across the headline, e.g. Friday'],
       headlineBottom: ['Headline — second line', 'e.g. SALE'],
@@ -274,13 +275,15 @@ async function labelRelatedCardFields(strapi: any) {
       description: ['Description', 'Bold words show bold on the page.'],
       cta: ['Button', 'Link contact-popup opens the contact form.'],
       finePrint: ['Small print', 'Line under the button. Use | to separate parts.'],
-      image: ['Artwork (optional)', 'Right-hand picture. Upload on the live admin (admin.icsdc.com). Empty = the built-in Black Friday artwork.'],
+      image: ['Artwork (optional)', 'Right-hand picture. Upload on the live admin (admin.icsdc.com). Empty = the built-in artwork for the chosen design.'],
     };
     for (const [field, [label, description]] of Object.entries(labels)) {
       const m = promo.metadatas[field];
       if (!m) continue;
       if (m.edit.label === field) { m.edit.label = label; changed = true; }
-      if (!m.edit.description) { m.edit.description = description; changed = true; }
+      if (!m.edit.description || (field === 'image' && /Black Friday artwork/.test(m.edit.description))) {
+        if (m.edit.description !== description) { m.edit.description = description; changed = true; }
+      }
     }
     if (changed) await store.set({ key: promoKey, value: promo });
   }

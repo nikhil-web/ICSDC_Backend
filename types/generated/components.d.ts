@@ -1063,7 +1063,7 @@ export interface SectionsIndustrySolution extends Struct.ComponentSchema {
 export interface SectionsPromoHero extends Struct.ComponentSchema {
   collectionName: 'components_sections_promo_heroes';
   info: {
-    description: 'Sale banner shown in place of the homepage hero while switched on (e.g. Black Friday).';
+    description: 'Sale banner shown in place of the homepage hero while switched on. Theme picks the design (Black Friday or Christmas).';
     displayName: 'Promo Hero';
     icon: 'star';
   };
@@ -1087,6 +1087,8 @@ export interface SectionsPromoHero extends Struct.ComponentSchema {
     offerText: Schema.Attribute.String;
     tagline: Schema.Attribute.String;
     taglineHighlight: Schema.Attribute.String;
+    theme: Schema.Attribute.Enumeration<['black-friday', 'christmas']> &
+      Schema.Attribute.DefaultTo<'black-friday'>;
   };
 }
 
